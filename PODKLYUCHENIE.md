@@ -2,7 +2,7 @@
 
 Зачем: на iPhone страница ЮKassa во встроенном окне Telegram (и, вероятно, MAX) бывает белой, а в Safari открывается. Страница перехода на iPhone открывает оплату в Safari, на остальных устройствах сразу ведёт на ЮKassa.
 
-1. Адрес: `https://kristall2002-art.github.io/oplata/?u=<ссылка ЮKassa>`. Ссылку кодировать целиком: в Python `BRIDGE + urllib.parse.quote(url, safe="")`.
+1. Адрес: `https://oplata.vseti-site.ru/?u=<ссылка ЮKassa>` (запасной — `https://kristall2002-art.github.io/oplata/?u=…`, но github.io у части российских провайдеров сбрасывается). Ссылку кодировать целиком: в Python `BRIDGE + urllib.parse.quote(url, safe="")`.
 
 2. Заворачивать только ссылки ЮKassa вида `https://yoomoney.ru/checkout/payments/v2/contract?orderId=<uuid>`, в том числе с `/sbp` и другим способом после `contract`. Проверка та же, что на странице: `^https://yoomoney\.ru/checkout/payments/v2/contract(/[a-z]+)?\?orderId=[0-9a-f-]{36}$`. Другие ссылки (qr.nspk.ru и т. п.) не трогать: страница их не пустит.
 
@@ -12,4 +12,4 @@
 
 5. Проверка: пробный платёж на 10 ₽. На iPhone нажать кнопку прямо в чате, во встроенном окне: должен открыться Safari со страницей ЮKassa. На Android — сразу страница ЮKassa.
 
-Образец: коммит ecfe0a7 в ~/avatarparkmap-bot — `pay_links.iphone_url` и `IPHONE_BTN`/`IPHONE_LINE`, `_iphone_row` в bot.py и max/handlers.py, `sbp_pay.pay_hint`. Страница — репозиторий kristall2002-art/oplata, хозяин — тема «Карта Парк Аватар».
+Образец: коммит ecfe0a7 в ~/avatarparkmap-bot — `pay_links.iphone_url` и `IPHONE_BTN`/`IPHONE_LINE`, `_iphone_row` в bot.py и max/handlers.py, `sbp_pay.pay_hint`. Страница — репозитории kristall2002-art/oplata-vseti (oplata.vseti-site.ru) и kristall2002-art/oplata (github.io), хозяин — тема «Карта Парк Аватар».
